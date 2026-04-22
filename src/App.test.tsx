@@ -2,8 +2,10 @@ import { render, screen } from '@testing-library/react';
 import App from './App';
 
 describe('App', () => {
-  it('rend sans crasher', () => {
+  it('rend la page Home par défaut', () => {
     render(<App />);
-    expect(screen.getByText(/App/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Remédiation Différenciée IA/i }),
+    ).toBeInTheDocument();
   });
 });
